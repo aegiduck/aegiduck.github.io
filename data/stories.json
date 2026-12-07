@@ -718,8 +718,8 @@
       "id": "kimchi-pancake",
       "no": 16,
       "title": "Kimchi Pancake",
-      "when": "rainy day",
-      "story": "In Korea, rain means pancakes. People say the sizzle in the pan sounds like rain, and the rule is not optional. It rained all Saturday, I had a jar of kimchi that was getting too sour, and fifteen minutes later this was on a plate.",
+      "when": "One cold November week",
+      "story": "An Aegi visited, with a voracious appetite for Kimchi. Who am I to not treat them with this crispy Kimchi Pancake?",
       "tags": [
         "korean",
         "crispy"
@@ -752,15 +752,17 @@
       ],
       "photos": [
         {
-          "src": "photos/kimchi-pancake-1.jpg"
+          "src": "photos/kimchi-pancake-1.jpg",
+          "cap": ""
         },
         {
-          "src": "photos/kimchi-pancake-2.jpg"
+          "src": "photos/kimchi-pancake-2.jpg",
+          "cap": ""
         }
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:40:00.000Z"
+      "updatedAt": "2026-12-07T05:25:14.878Z"
     },
     {
       "id": "coffee",
