@@ -625,8 +625,8 @@
       "id": "fettuccine",
       "no": 14,
       "title": "Fettuccine with Meat Sauce",
-      "when": "after a rough seminar",
-      "story": "I presented a paper idea in seminar and it got picked apart for fifty minutes. This was the recovery plan. It is the cavatappi sauce with a splash of cream, which turns it pink and makes everything feel fine again.",
+      "when": "after a karate session🥋",
+      "story": "Protein-rich, very savory Italian treat🇮🇹  made by me, the mighty Aegiduck🦆",
       "tags": [
         "pasta",
         "meat sauce"
@@ -660,12 +660,13 @@
       ],
       "photos": [
         {
-          "src": "photos/fettuccine-1.jpg"
+          "src": "photos/fettuccine-1.jpg",
+          "cap": ""
         }
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:40:00.000Z"
+      "updatedAt": "2026-12-07T05:28:13.945Z"
     },
     {
       "id": "clay-pot-chicken",
