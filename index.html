@@ -468,7 +468,7 @@ function loadTalk() {
     s.src = "https://giscus.app/client.js"; s.async = true; s.crossOrigin = "anonymous";
     const opts = { repo: TALK.repo, "repo-id": TALK.repoId, category: TALK.category, "category-id": TALK.categoryId,
       mapping: "specific", term: d.id, strict: "1", "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
-      theme: new URL("giscus-theme.css", location.href).href, lang: "en", loading: "lazy" };
+      theme: new URL("giscus-theme.css", location.href).href, lang: "en" };
     Object.entries(opts).forEach(([k, v]) => s.setAttribute("data-" + k, v));
     s.addEventListener("load", () => s.remove());
     box.parentNode.append(s);
