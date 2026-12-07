@@ -252,7 +252,7 @@
     {
       "id": "deep-dish",
       "no": 6,
-      "title": "Deep Dish Pizza",
+      "title": "Deep Dish Pie",
       "when": "end of semester party",
       "story": "Grades were in, so six people from my cohort came over. One pizza was never going to be enough, so the second one went into a regular saute pan, and it worked just as well. Store-bought dough keeps this at about fifteen minutes of real work.",
       "tags": [
@@ -290,12 +290,13 @@
       ],
       "photos": [
         {
-          "src": "photos/deep-dish-1.jpg"
+          "src": "photos/deep-dish-1.jpg",
+          "cap": ""
         }
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:40:00.000Z"
+      "updatedAt": "2026-12-07T05:11:55.706Z"
     },
     {
       "id": "fried-rice",
