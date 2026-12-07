@@ -138,6 +138,10 @@ a{color:inherit}
 .says .duck{width:80px;height:auto;flex:none}
 .says .bubble{margin-bottom:26px}
 .edit{margin-top:24px}
+.talk{margin-top:34px}
+.talk .hint{margin-bottom:10px}
+.talk-box{min-height:120px}
+.talk-box .giscus-frame{width:100%;border:0}
 @media (max-width:820px){.dish-in{grid-template-columns:1fr}.pic{position:relative;top:0;max-width:440px;margin-top:10px}}
 </style>
 <main class="deck" id="deck" tabindex="0" aria-label="Story cards. Swipe sideways or use the arrow keys."></main>
@@ -398,6 +402,7 @@ function dishHtml(d, i) {
           ${d.results ? `<section class="sec"><h3>the verdict</h3><p class="verdict">${esc(d.results)}</p></section>` : ""}
           ${d.future.length ? `<section class="sec"><h3>next time</h3><ul class="next">${li(d.future)}</ul></section>` : ""}
           ${canEdit ? `<button type="button" class="btn edit" data-edit="${esc(d.id)}">edit this story</button>` : ""}
+          <section class="sec talk"><h3>comments</h3><p class="hint">Comments are kept on GitHub, so writing one needs a free GitHub account. Reading them does not.</p><div class="talk-box"></div></section>
         </article>
       </div>
     </div>
@@ -442,6 +447,32 @@ function setIndex(i, force) {
     b.setAttribute("aria-current", String(k === i));
   });
   if (started) { try { history.replaceState(null, "", i === 0 ? "#cover" : "#no-" + pad(dishes[i - 1].no)); } catch (_) {} }
+  loadTalk();
+}
+
+/* ---------- comments: GitHub Discussions shown through giscus, for the card on screen only ----------
+   giscus allows one comment box per page, so the box moves to whichever card is showing. */
+const TALK = { repo: "aegiduck/aegiduck.github.io", repoId: "R_kgDOWJsC8g", category: "Announcements", categoryId: "DIC_kwDOWJsC8s4DM3BH" };
+let talkTimer = 0;
+function loadTalk() {
+  clearTimeout(talkTimer);
+  talkTimer = setTimeout(() => {
+    const d = index > 0 ? dishes[index - 1] : null;
+    const slide = d && deck.querySelector(".slide[data-id=\"" + CSS.escape(d.id) + "\"]");
+    const box = slide && slide.querySelector(".talk-box");
+    if (!box || box.querySelector("iframe")) return;
+    document.querySelectorAll(".talk-box.giscus").forEach(b => { b.classList.remove("giscus"); b.removeAttribute("id"); b.textContent = ""; });
+    box.classList.add("giscus");
+    box.id = "c-no-" + pad(d.no);                /* after a GitHub sign-in, giscus sends the reader back to this card */
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js"; s.async = true; s.crossOrigin = "anonymous";
+    const opts = { repo: TALK.repo, "repo-id": TALK.repoId, category: TALK.category, "category-id": TALK.categoryId,
+      mapping: "specific", term: d.id, strict: "1", "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
+      theme: new URL("giscus-theme.css", location.href).href, lang: "en", loading: "lazy" };
+    Object.entries(opts).forEach(([k, v]) => s.setAttribute("data-" + k, v));
+    s.addEventListener("load", () => s.remove());
+    box.parentNode.append(s);
+  }, 400);
 }
 function go(i, instant) {
   const n = dishes.length + 1;
@@ -496,7 +527,7 @@ document.addEventListener("keydown", e => {
 function fromHash(instant) {
   const h = location.hash.slice(1);
   if (h === "cover") return go(0, instant);
-  const m = /^no-(\d+)$/.exec(h);
+  const m = /^(?:c-)?no-(\d+)$/.exec(h);
   if (!m) return;
   const j = dishes.findIndex(d => d.no === Number(m[1]));
   if (j >= 0) go(j + 1, instant);

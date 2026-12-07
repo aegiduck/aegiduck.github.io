@@ -11,6 +11,7 @@ This is a plain static site. GitHub Pages serves it as it is, with no build step
 | `index.html` | The whole site: layout, the duck, and the editor |
 | `data/stories.json` | Every story, in card order |
 | `photos/` | Photos. `t-name.jpg` is the small version of `name.jpg` |
+| `giscus-theme.css` | Colours for the comment box |
 | `fonts/` | The two typefaces (Graduate and Crimson Pro) and their license |
 | `.nojekyll` | Tells GitHub Pages to publish the files without processing them |
 
@@ -27,6 +28,14 @@ The key is a GitHub personal access token (classic) with the `public_repo` box t
 ## Adding another editor
 
 Repository **Settings**, then **Collaborators and teams**, then **Add people**. Give them the **Write** role. They accept the invitation, then follow "Editing from the site" above.
+
+## Comments
+
+Every story card ends with a comment box (giscus). Comments are stored as GitHub Discussions in this repository, in the **Announcements** category, one discussion per story (titled with the story `id`). Anyone can read them; writing one needs a free GitHub account.
+
+- Setup, done once: the giscus app must be installed on this repository (<https://github.com/apps/giscus>), and Discussions must be on (Settings → General → Features).
+- Removing a comment: open the repository's **Discussions** tab, find the story, and use the comment's `…` menu (Hide or Delete). **Lock conversation** stops new comments on that story.
+- `giscus-theme.css` sets the comment box colours.
 
 ## Editing by hand
 

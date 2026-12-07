@@ -1,0 +1,26 @@
+/* Comment box colours for aegiduck: GitHub's light theme, recoloured to the site's navy, parchment and red. */
+@import url("https://giscus.app/themes/light.css");
+main {
+  --color-fg-default: #1B2540;
+  --color-fg-muted: #555C77;
+  --color-fg-subtle: #555C77;
+  --color-canvas-default: #FFFCF3;
+  --color-canvas-overlay: #FFFCF3;
+  --color-canvas-inset: #F6EBD0;
+  --color-canvas-subtle: #F6EBD0;
+  --color-border-default: #1B2540;
+  --color-border-muted: rgba(27, 37, 64, .22);
+  --color-accent-fg: #A83A2E;
+  --color-accent-emphasis: #A83A2E;
+  --color-btn-text: #1B2540;
+  --color-btn-bg: #fff;
+  --color-btn-border: #1B2540;
+  --color-btn-hover-bg: #F6EBD0;
+  --color-btn-primary-text: #1B2540;
+  --color-btn-primary-bg: #FFC533;
+  --color-btn-primary-border: #1B2540;
+  --color-btn-primary-hover-bg: #F5B81F;
+  --color-btn-primary-selected-bg: #F5B81F;
+  --color-btn-primary-disabled-text: rgba(27, 37, 64, .6);
+  --color-btn-primary-disabled-bg: #FBE6A6;
+}
