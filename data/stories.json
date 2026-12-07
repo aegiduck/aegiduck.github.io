@@ -765,9 +765,9 @@
     {
       "id": "coffee",
       "no": 17,
-      "title": "Layered Coffee",
+      "title": "Persimmon-Hojicha🍵",
       "when": "deadline morning",
-      "story": "Some mornings need more than regular coffee. This one has a sweet orange layer of Thai tea at the bottom and strong coffee floating on top. You look at it for a second, then stir it and get to work.",
+      "story": "Inspired by some leftover persimmons. Ripe and very sweet, added with master-blend Hoji-cha🍵",
       "tags": [
         "drink",
         "coffee"
@@ -776,10 +776,8 @@
       "wash": "1",
       "effort": "Low",
       "ingredients": [
-        "1/2 cup strong Thai tea, cooled",
-        "1 tablespoon sweetened condensed milk",
-        "1/2 cup strong coffee or 2 shots of espresso",
-        "Ice, if you want it cold"
+        "1/2 cup strong Hoji- tea",
+        "1 ripe persimmon"
       ],
       "methods": [
         "Stir the condensed milk into the Thai tea and pour it into a glass.",
@@ -799,12 +797,13 @@
       ],
       "photos": [
         {
-          "src": "photos/coffee-1.jpg"
+          "src": "photos/coffee-1.jpg",
+          "cap": ""
         }
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:40:00.000Z"
+      "updatedAt": "2026-12-07T05:22:14.296Z"
     }
   ]
 }
