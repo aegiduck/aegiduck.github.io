@@ -11,6 +11,7 @@ This is a plain static site. GitHub Pages serves it as it is, with no build step
 | `index.html` | The whole site: layout, the duck, and the editor |
 | `data/stories.json` | Every story, in card order |
 | `photos/` | Photos. `t-name.jpg` is the small version of `name.jpg` |
+| `fonts/` | The two typefaces (Graduate and Crimson Pro) and their license |
 | `.nojekyll` | Tells GitHub Pages to publish the files without processing them |
 
 ## Editing from the site
@@ -36,12 +37,15 @@ Repository **Settings**, then **Collaborators and teams**, then **Add people**. 
   "id": "kimchi-pancake",
   "no": 16,
   "title": "Kimchi Pancake",
-  "story": "What it is and what happened.",
+  "when": "rainy day",
+  "story": "What it is and what was going on that day.",
   "tags": ["korean", "crispy"],
   "time": "15 min",
   "wash": "2",
   "effort": "Low",
+  "ingredients": ["1 cup kimchi", "1/2 cup flour"],
   "methods": ["First step.", "Second step."],
+  "tips": ["One thing that makes it better."],
   "results": "How it turned out.",
   "future": ["One thing to do better next time."],
   "photos": [{ "src": "photos/kimchi-pancake-1.jpg", "cap": "" }],

@@ -4,18 +4,40 @@
       "id": "steak-ramen",
       "no": 1,
       "title": "Steak & Egg Cup Ramen",
-      "story": "Cup noodles, but make it fancy. Seared steak, a runny egg, scallions, and chili oil on top of a cup of instant ramen.",
+      "when": "problem set night",
+      "story": "It was 11 p.m., a problem set was due at 9 a.m., and dinner was going to be a cup of ramen. Then I remembered the half steak left over from the weekend. Ten minutes later it looked like a $19 bowl from a ramen shop. The problem set still took until 2.",
       "tags": [
         "noodles",
         "steak",
         "egg"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "10 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1 cup of instant ramen",
+        "4 oz steak, sliced thin (leftover works)",
+        "1 egg",
+        "1 scallion, chopped",
+        "1 teaspoon soy sauce",
+        "Chili oil, to taste"
+      ],
+      "methods": [
+        "Boil water. Fill the cup to the line, close the lid, and leave it for 3 minutes.",
+        "While it sits, sear the steak in a hot pan with a little oil, about 1 minute per side. Splash in the soy sauce at the end.",
+        "Fry the egg in the same pan until the edges are crisp and the yolk is still runny.",
+        "Lay the steak and egg over the noodles. Finish with scallion and a drizzle of chili oil."
+      ],
+      "tips": [
+        "Cook the egg in the steak pan. It picks up the flavor, and there is only one pan to wash.",
+        "Use a little less water than the line says for a stronger broth.",
+        "Slice the steak against the grain so it stays tender."
+      ],
+      "results": "Embarrassingly good for something that started as a 99 cent cup. The yolk mixing into the broth is the whole point.",
+      "future": [
+        "Add a handful of spinach to the cup before the water goes in",
+        "Try a slice of American cheese melted on top"
+      ],
       "photos": [
         {
           "src": "photos/steak-ramen-1.jpg"
@@ -26,13 +48,14 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "ratatouille",
       "no": 2,
       "title": "Spiral Ratatouille",
-      "story": "Thin slices of tomato, squash, and eggplant baked in a spiral. It looks like a tasting menu, and the oven does most of the work.",
+      "when": "sunday procrastination",
+      "story": "I had forty midterms to grade, so naturally I spent the afternoon slicing vegetables into perfect circles. It looks like something from a tasting menu, but the oven does almost all of the work. Hands-on time is about fifteen minutes. The grading got done on Monday.",
       "tags": [
         "veggies",
         "oven"
@@ -40,13 +63,28 @@
       "time": "15 min + 1 hr oven",
       "wash": "2",
       "effort": "Medium",
+      "ingredients": [
+        "1 cup tomato sauce or marinara",
+        "1 garlic clove, minced",
+        "1 zucchini",
+        "1 yellow squash",
+        "1 small eggplant",
+        "3 Roma tomatoes",
+        "2 tablespoons olive oil",
+        "Salt, pepper, and dried thyme"
+      ],
       "methods": [
-        "Heat the oven to 375°F. Spread 1 cup of tomato sauce in an oven-safe pan and stir in 1 minced garlic clove.",
-        "Slice 1 zucchini, 1 yellow squash, 1 small eggplant, and 3 Roma tomatoes into thin rounds, about 1/8 inch.",
-        "Stand the slices in overlapping rows on the sauce, alternating colors. Drizzle with 2 tablespoons olive oil and season with salt, pepper, and dried thyme.",
+        "Heat the oven to 375°F. Spread the tomato sauce in an oven-safe pan and stir in the garlic.",
+        "Slice the zucchini, squash, eggplant, and tomatoes into thin rounds, about 1/8 inch.",
+        "Stand the slices in overlapping rows on the sauce, alternating colors. Drizzle with the olive oil and season with salt, pepper, and thyme.",
         "Cover with foil and bake 40 minutes. Uncover and bake 20 minutes more, until the edges brown."
       ],
-      "results": "The spiral held its shape through the bake, and the tomato edges browned and wrinkled. It went to the table straight in the pan.",
+      "tips": [
+        "Pick vegetables that are about the same width, so the slices line up.",
+        "A sharp knife matters more than skill here. Thin, even slices cook evenly.",
+        "It tastes better the next day. Pile leftovers on toast with a fried egg."
+      ],
+      "results": "The spiral held its shape, and the tomato edges browned and wrinkled in a good way. It went to the table straight in the pan.",
       "future": [
         "Cut every slice to the same thickness so the spiral looks even",
         "Keep the foil on a little longer so the top browns less"
@@ -64,24 +102,48 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "gnocchi",
       "no": 3,
       "title": "Creamy Chicken Gnocchi",
-      "story": "Pillowy gnocchi and golden chicken in a cream sauce, with chives on top.",
+      "when": "post-midterm",
+      "story": "The micro theory midterm was at 4. By 6 I needed something creamy and zero decisions. The gnocchi cook right in the sauce, so there is no pot of boiling water and only one pan to wash.",
       "tags": [
         "pasta night",
         "chicken",
         "creamy"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "20 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1 chicken breast or 2 thighs, cut into bite-size pieces",
+        "1 lb shelf-stable potato gnocchi",
+        "1 tablespoon butter",
+        "2 garlic cloves, minced",
+        "1 cup heavy cream",
+        "1/2 cup chicken broth",
+        "1/2 cup grated parmesan",
+        "Salt, pepper, dried Italian herbs, and chives"
+      ],
+      "methods": [
+        "Season the chicken with salt, pepper, and dried herbs. Sear it in a little oil over medium-high heat for 5 to 6 minutes, until golden. Set it aside.",
+        "In the same pan, melt the butter and cook the garlic for 30 seconds. Pour in the cream and broth and bring to a simmer.",
+        "Add the gnocchi straight from the package. Simmer 3 to 4 minutes, stirring, until they are tender and the sauce thickens.",
+        "Stir in the parmesan, return the chicken, and top with chives."
+      ],
+      "tips": [
+        "Do not boil the gnocchi first. Cooking them in the sauce saves a pot and thickens the sauce.",
+        "The sauce keeps thickening as it cools. Pull it off the heat while it still looks a little loose.",
+        "A squeeze of lemon at the end keeps it from feeling heavy."
+      ],
+      "results": "Pillowy, rich, and gone in about six minutes. Exactly what a post-exam brain wanted.",
+      "future": [
+        "Add a few handfuls of spinach at the end",
+        "Sear the gnocchi first for crisp edges"
+      ],
       "photos": [
         {
           "src": "photos/gnocchi-1.jpg"
@@ -89,24 +151,48 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "kimchi-stew",
       "no": 4,
       "title": "Kimchi Dumpling Stew",
-      "story": "A bubbling pot of kimchi stew with dumplings and a soft egg in the middle.",
+      "when": "first snow",
+      "story": "The first real snow of the semester, and a twenty minute walk home from the library. This is what I think about the whole way. It uses kimchi that is too sour to eat plain and dumplings straight from the freezer.",
       "tags": [
         "soup",
         "korean",
         "spicy"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "15 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1 cup aged kimchi, chopped, plus 2 tablespoons of its juice",
+        "1 teaspoon sesame oil",
+        "2 cups water or broth",
+        "1 teaspoon gochugaru (Korean chili flakes)",
+        "1 teaspoon soy sauce",
+        "5 or 6 frozen dumplings",
+        "1 egg",
+        "1 scallion, chopped"
+      ],
+      "methods": [
+        "In a small pot, cook the kimchi in the sesame oil over medium heat for 2 minutes.",
+        "Add the water, kimchi juice, gochugaru, and soy sauce. Boil for 5 minutes.",
+        "Drop in the frozen dumplings and simmer 4 to 5 minutes, until they are cooked through.",
+        "Crack the egg into the middle, cover for 1 minute, and top with scallion."
+      ],
+      "tips": [
+        "Older, sourer kimchi makes a better stew. This is where the forgotten jar goes.",
+        "Do not stir after the egg goes in. Let it set soft in the middle.",
+        "Eat it from the pot. It stays hot, and that is one less bowl."
+      ],
+      "results": "Spicy, sour, and hot enough to fix a walk home in the snow. The egg in the middle is the best bite.",
+      "future": [
+        "Melt a slice of American cheese on top",
+        "Throw in tofu or rice cakes when there are some"
+      ],
       "photos": [
         {
           "src": "photos/kimchi-stew-1.jpg"
@@ -114,23 +200,46 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "ciabatta",
       "no": 5,
       "title": "Prosciutto Ciabatta",
-      "story": "Prosciutto, tomato, arugula, melty cheese, and pesto on a crusty ciabatta.",
+      "when": "seminar day lunch",
+      "story": "Seminar days mean six hours on campus and a $14 sandwich from the cafe. This one costs about a third of that and looks better. I build it in the morning and wrap it tight, and it holds up fine in a backpack until noon.",
       "tags": [
         "sandwich",
         "prosciutto"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "10 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1 ciabatta roll",
+        "1 tablespoon pesto",
+        "3 slices prosciutto",
+        "3 slices fresh mozzarella",
+        "1 small tomato, sliced",
+        "A handful of arugula",
+        "Salt and olive oil"
+      ],
+      "methods": [
+        "Split the ciabatta and toast the cut sides in a dry pan until golden.",
+        "Spread pesto on both halves. Lay the mozzarella on the top half and warm it in the pan, cheese side up with a lid on, until it just starts to melt.",
+        "On the bottom half, pile the arugula, then the prosciutto, then the tomato with a pinch of salt.",
+        "Close it, press down, and cut it in half."
+      ],
+      "tips": [
+        "Salt the tomato. It is the difference between a deli sandwich and a sad one.",
+        "Keep the arugula on the bottom, away from the warm cheese, so it stays crisp.",
+        "Wrap it tightly in parchment if it is going in a bag."
+      ],
+      "results": "Crunchy outside, soft and salty inside. Three people in seminar asked where I bought it.",
+      "future": [
+        "Add a drizzle of balsamic glaze",
+        "Try it with turkey when prosciutto is not on sale"
+      ],
       "photos": [
         {
           "src": "photos/ciabatta-1.jpg"
@@ -138,23 +247,47 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "deep-dish",
       "no": 6,
       "title": "Deep Dish Pizza",
-      "story": "Two deep dish pies with a tall golden crust. One slice went missing before the photo.",
+      "when": "end of semester party",
+      "story": "Grades were in, so six people from my cohort came over. One pizza was never going to be enough, so the second one went into a regular saute pan, and it worked just as well. Store-bought dough keeps this at about fifteen minutes of real work.",
       "tags": [
         "pizza",
         "oven"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "15 min + 30 min oven",
+      "wash": "2",
+      "effort": "Medium",
+      "ingredients": [
+        "1 lb store-bought pizza dough, at room temperature",
+        "8 oz low-moisture mozzarella, sliced",
+        "1 can (14 oz) crushed tomatoes, drained",
+        "1 garlic clove, minced",
+        "1 teaspoon dried oregano",
+        "2 tablespoons grated parmesan",
+        "Olive oil and salt"
+      ],
+      "methods": [
+        "Heat the oven to 425°F. Oil a 9 or 10 inch oven-safe pan.",
+        "Press the dough across the bottom and about 1 1/2 inches up the sides.",
+        "Cover the dough with the mozzarella. Mix the tomatoes with the garlic, oregano, and a pinch of salt, and spread that over the cheese. Sprinkle with parmesan.",
+        "Bake 25 to 30 minutes, until the crust is deep golden. Let it rest 10 minutes before cutting."
+      ],
+      "tips": [
+        "Cheese goes under the sauce. It keeps the crust from getting soggy and the cheese from burning.",
+        "Drain the tomatoes well. Extra liquid is the enemy.",
+        "Any oven-safe pan with tall sides works. No special deep dish pan needed.",
+        "Wait the full 10 minutes before slicing, or it collapses."
+      ],
+      "results": "Tall golden crust, and the first slice was gone before I could take the photo. Two pies fed six economists with nothing left over.",
+      "future": [
+        "Add a layer of Italian sausage under the sauce",
+        "Brush the crust edge with garlic butter"
+      ],
       "photos": [
         {
           "src": "photos/deep-dish-1.jpg"
@@ -162,24 +295,46 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "fried-rice",
       "no": 7,
       "title": "Chili Crisp Fried Rice",
-      "story": "Egg fried rice, domed like a restaurant plate, with chili crisp and scallions on top.",
+      "when": "leftover rice day",
+      "story": "Day-old rice in the fridge is not a problem. It is the main ingredient. This is my default lunch on days I work from home, and flipping it out of a bowl is a ten second trick that makes it look like a restaurant plate.",
       "tags": [
         "rice",
         "egg",
         "spicy"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "10 min",
+      "wash": "2",
+      "effort": "Low",
+      "ingredients": [
+        "2 cups cold cooked rice, a day old if possible",
+        "2 eggs",
+        "2 slices Spam or ham, diced",
+        "1 tablespoon soy sauce",
+        "1 scallion, chopped",
+        "1 spoonful of chili crisp"
+      ],
+      "methods": [
+        "Crisp the diced Spam in a hot pan for 2 to 3 minutes. No oil needed.",
+        "Push it to the side and scramble the eggs in the same pan until just set.",
+        "Add the rice and soy sauce. Stir-fry over high heat for 3 minutes, breaking up any clumps.",
+        "Pack the rice into a small bowl, flip it onto a plate, and top with chili crisp and scallion."
+      ],
+      "tips": [
+        "Cold rice is the secret. Fresh rice turns mushy.",
+        "Keep the heat high and keep things moving.",
+        "The bowl flip takes ten seconds and makes it look plated."
+      ],
+      "results": "Salty, eggy, and a little spicy. Better than takeout, and faster than waiting for delivery.",
+      "future": [
+        "Add frozen peas or corn for color",
+        "Try kimchi fried rice with the same method"
+      ],
       "photos": [
         {
           "src": "photos/fried-rice-1.jpg"
@@ -187,23 +342,44 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "berry-cake",
       "no": 8,
       "title": "Berry Cream Cake",
-      "story": "A cake hiding under strawberries, blackberries, blueberries, and raspberries.",
+      "when": "department potluck",
+      "story": "The department potluck sign-up sheet had eleven bags of chips and no dessert. I do not really bake, so the cake is a box mix and all the effort goes on top. Nobody asks about the cake when it is buried in berries.",
       "tags": [
         "sweet",
         "berries"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "15 min + baking",
+      "wash": "2",
+      "effort": "Low",
+      "ingredients": [
+        "1 box cake mix, plus what the box asks for",
+        "4 oz cream cheese, softened",
+        "1 cup heavy cream",
+        "3 tablespoons powdered sugar",
+        "About 3 cups mixed berries: strawberries, blackberries, blueberries, raspberries"
+      ],
+      "methods": [
+        "Bake one layer of the cake mix in a 9 inch round pan, following the box. Let it cool completely.",
+        "Beat the cream cheese, cream, and powdered sugar until thick and spreadable.",
+        "Spread the cream over the cooled cake, almost to the edge.",
+        "Pile on the berries, big ones first, then fill the gaps with the small ones."
+      ],
+      "tips": [
+        "Let the cake cool all the way, or the cream melts and slides off.",
+        "Dry the berries well after washing so they do not bleed into the cream.",
+        "Put the berries on close to serving time. It takes five minutes."
+      ],
+      "results": "The first empty plate at the potluck. Two professors asked for the recipe, and I said it was a family secret.",
+      "future": [
+        "Brush the berries with warmed jam for shine",
+        "Try a brownie mix for the base"
+      ],
       "photos": [
         {
           "src": "photos/berry-cake-1.jpg"
@@ -211,24 +387,48 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "tofu-skillet",
       "no": 9,
       "title": "Tofu & Egg Skillet",
-      "story": "Slabs of tofu set in egg, topped with a savory mince and lots of scallions. One pan.",
+      "when": "week before stipend",
+      "story": "It was the last week before the stipend came in, and the fridge had tofu, eggs, and half a pack of ground pork. This is the cheapest thing I make that still feels like a real dinner. Everything happens in one pan, and I eat it straight from the pan with rice.",
       "tags": [
         "tofu",
         "egg",
         "one pan"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "20 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1 block firm tofu",
+        "3 eggs",
+        "4 oz ground pork or chopped mushrooms",
+        "1 tablespoon soy sauce",
+        "1 teaspoon sugar",
+        "1 garlic clove, minced",
+        "2 scallions, chopped",
+        "Chili crisp, to taste"
+      ],
+      "methods": [
+        "Cook the pork with the garlic, soy sauce, and sugar for 3 to 4 minutes, until browned. Scoop it out and set it aside.",
+        "Slice the tofu into 1/2 inch slabs and pat them dry. Fry them in the same pan with a little oil, about 3 minutes per side, until golden.",
+        "Beat the eggs with a pinch of salt and pour them around the tofu. Cover and cook on low for 3 to 4 minutes, until just set.",
+        "Spoon the pork back over the top. Finish with scallions and chili crisp."
+      ],
+      "tips": [
+        "Pat the tofu dry or it will not brown.",
+        "Low heat and a lid cook the egg through without burning the bottom.",
+        "Serve it in the pan. It looks intentional."
+      ],
+      "results": "A lot of protein for about four dollars. The crisp edges of the egg are the best part.",
+      "future": [
+        "Stir a spoonful of gochujang into the eggs",
+        "Use soft tofu for a custardy version"
+      ],
       "photos": [
         {
           "src": "photos/tofu-skillet-1.jpg"
@@ -236,23 +436,45 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "cavatappi",
       "no": 10,
       "title": "Cavatappi with Meat Sauce",
-      "story": "Corkscrew pasta in meat sauce, with parmesan and a basil leaf on top.",
+      "when": "sunday meal prep",
+      "story": "Sunday night is meal prep night, because Monday to Thursday I am not cooking anything. One pot of this makes four lunches. The corkscrew shape grabs the sauce, so it reheats better than spaghetti.",
       "tags": [
         "pasta",
         "meat sauce"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "20 min",
+      "wash": "2",
+      "effort": "Low",
+      "ingredients": [
+        "8 oz cavatappi",
+        "1/2 lb ground beef or Italian sausage",
+        "2 garlic cloves, minced",
+        "1 1/2 cups marinara sauce",
+        "Grated parmesan",
+        "A few fresh basil leaves"
+      ],
+      "methods": [
+        "Boil the pasta in salted water for 1 minute less than the package says. Save half a cup of the pasta water.",
+        "Brown the meat in a pan for 5 minutes, breaking it up. Add the garlic for the last minute.",
+        "Pour in the marinara and a splash of pasta water. Simmer 5 minutes.",
+        "Toss the pasta in the sauce for 1 minute. Top with parmesan and basil."
+      ],
+      "tips": [
+        "Finish the pasta in the sauce for the last minute. It soaks up flavor.",
+        "Pasta water makes the sauce cling. Add a splash whenever it looks dry.",
+        "When reheating, add a spoonful of water before it goes in the microwave."
+      ],
+      "results": "Four lunches for under ten dollars, and it still tasted good on Thursday. The basil leaf is purely for morale.",
+      "future": [
+        "Hide some spinach or zucchini in the sauce",
+        "Bake the leftovers with mozzarella on top"
+      ],
       "photos": [
         {
           "src": "photos/cavatappi-1.jpg"
@@ -260,23 +482,46 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "dumpling-soup",
       "no": 11,
       "title": "Dumpling Egg Soup",
-      "story": "Dumplings and egg ribbons in broth, under a pile of scallions.",
+      "when": "week 10 cold",
+      "story": "Everyone in my office had the same cold by week 10, and then so did I. This is ten minutes from freezer to bowl, which is about how long I could stand up. Frozen dumplings are the best emergency food there is.",
       "tags": [
         "soup",
         "dumplings"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "10 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "2 1/2 cups water or broth",
+        "6 frozen dumplings",
+        "1 egg, beaten",
+        "1 garlic clove, minced",
+        "1 teaspoon soy sauce",
+        "2 scallions, chopped",
+        "Sesame oil and black pepper"
+      ],
+      "methods": [
+        "Bring the water to a boil with the garlic and soy sauce. Taste, and add salt if it needs it.",
+        "Add the dumplings and simmer about 5 minutes, until they float and are hot inside.",
+        "Pour in the egg in a thin stream. Wait 10 seconds, then stir gently once.",
+        "Top with a lot of scallions, a few drops of sesame oil, and black pepper."
+      ],
+      "tips": [
+        "Pour the egg slowly and wait before stirring. That is how you get ribbons instead of clouds.",
+        "A bouillon cube or a spoonful of dashi powder turns water into broth.",
+        "Keep a bag of dumplings in the freezer at all times."
+      ],
+      "results": "Warm, mild, and exactly right for a sick day. I had a second bowl and went back to bed.",
+      "future": [
+        "Add a handful of rice cakes for a fuller meal",
+        "Add chili oil once I can taste things again"
+      ],
       "photos": [
         {
           "src": "photos/dumpling-soup-1.jpg"
@@ -284,24 +529,45 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "spam-toast",
       "no": 12,
       "title": "Spam & Egg Toast",
-      "story": "Seared Spam and soft scrambled eggs on seeded toast, with chili crisp.",
+      "when": "9 a.m. section",
+      "story": "I teach a 9 a.m. section on Fridays, which means breakfast gets ten minutes. Spam crisps up in a dry pan, and the eggs cook in what it leaves behind. The extra slices in the photo became fried rice the next day.",
       "tags": [
         "breakfast",
         "spam",
         "egg"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "10 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "4 slices Spam, about 1/4 inch thick",
+        "2 eggs",
+        "1 slice seeded bread",
+        "1 scallion, chopped",
+        "1 spoonful of chili crisp"
+      ],
+      "methods": [
+        "Sear the Spam in a dry pan over medium-high heat, about 2 minutes per side, until the edges are dark. Rest it on a paper towel.",
+        "Turn the heat to low. Scramble the eggs with the scallion in the same pan, and take them off while they still look glossy.",
+        "Toast the bread.",
+        "Stack the toast, a slice of Spam, and the eggs. Finish with chili crisp."
+      ],
+      "tips": [
+        "No oil for the Spam. It brings its own.",
+        "Low heat and an early exit keep the eggs soft.",
+        "Cook extra Spam while the pan is hot. Those slices are tomorrow's fried rice."
+      ],
+      "results": "Salty, soft, and crunchy at the same time. I made it to section with two minutes to spare.",
+      "future": [
+        "Add a slice of cheese under the eggs",
+        "Try it on a toasted English muffin"
+      ],
       "photos": [
         {
           "src": "photos/spam-toast-1.jpg"
@@ -309,23 +575,42 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "hand-pies",
       "no": 13,
       "title": "Golden Hand Pies",
-      "story": "A tray of shiny, golden hand pies, fresh from the oven.",
+      "when": "study group snack",
+      "story": "Our study group meets on Wednesdays, and whoever hosts has to feed people. These use dough from a can, and the filling is whatever is in the fridge. They are easy to eat with one hand while pointing at a whiteboard with the other.",
       "tags": [
         "baked",
         "pastry"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "15 min + 18 min oven",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1 can refrigerated biscuit or crescent dough",
+        "About 1 cup filling: ham and cheese, cooked ground beef with onion, or apples with cinnamon sugar",
+        "1 egg, beaten"
+      ],
+      "methods": [
+        "Heat the oven to 400°F and line a baking sheet with parchment.",
+        "Flatten each piece of dough into a round, about 5 inches wide.",
+        "Put 2 tablespoons of filling on one half, fold it over, and press the edge closed with a fork.",
+        "Brush with the beaten egg. Bake 15 to 18 minutes, until deep golden."
+      ],
+      "tips": [
+        "Do not overfill. Two tablespoons is plenty, and more will leak.",
+        "The egg wash is what makes them shiny. Do not skip it.",
+        "Freeze unbaked ones on a tray, then bake them straight from frozen with a few extra minutes."
+      ],
+      "results": "Shiny, golden, and all gone by the second problem. A few leaked, and nobody cared.",
+      "future": [
+        "Seal the edges better so the filling stays in",
+        "Sprinkle sesame seeds or coarse sugar on top"
+      ],
       "photos": [
         {
           "src": "photos/hand-pies-1.jpg"
@@ -333,23 +618,45 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "fettuccine",
       "no": 14,
       "title": "Fettuccine with Meat Sauce",
-      "story": "Fettuccine in a creamy tomato meat sauce, with a snowfall of parmesan.",
+      "when": "after a rough seminar",
+      "story": "I presented a paper idea in seminar and it got picked apart for fifty minutes. This was the recovery plan. It is the cavatappi sauce with a splash of cream, which turns it pink and makes everything feel fine again.",
       "tags": [
         "pasta",
         "meat sauce"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "20 min",
+      "wash": "2",
+      "effort": "Low",
+      "ingredients": [
+        "8 oz fettuccine",
+        "1/2 lb ground beef",
+        "2 garlic cloves, minced",
+        "1 cup marinara sauce",
+        "1/3 cup heavy cream",
+        "Grated parmesan"
+      ],
+      "methods": [
+        "Boil the fettuccine in salted water. Save half a cup of the pasta water.",
+        "Brown the beef for 5 minutes, then add the garlic for 1 minute.",
+        "Stir in the marinara and simmer 3 minutes. Turn the heat to low and stir in the cream.",
+        "Toss the pasta in the sauce with a splash of pasta water. Cover with parmesan."
+      ],
+      "tips": [
+        "Add the cream on low heat so it does not split.",
+        "Toss the pasta in the pan, not on the plate. Every strand gets coated.",
+        "More parmesan than seems reasonable is the correct amount."
+      ],
+      "results": "Creamy, meaty, and very comforting. The paper idea survived too, after some changes.",
+      "future": [
+        "Add a pinch of chili flakes to the sauce",
+        "Use Italian sausage for more flavor"
+      ],
       "photos": [
         {
           "src": "photos/fettuccine-1.jpg"
@@ -357,24 +664,46 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "clay-pot-chicken",
       "no": 15,
       "title": "Clay Pot Chicken",
-      "story": "A whole chicken tucked under scallions in a clay pot, with purple rice and red pepper paste on the side.",
+      "when": "before finals",
+      "story": "Right before finals I always feel run down, and in a Korean kitchen the answer is a whole chicken simmered until it falls apart. It takes about an hour, but only ten minutes of that is work. The rest is the pot doing its thing while I read.",
       "tags": [
         "chicken",
         "korean",
         "clay pot"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "10 min + 50 min simmer",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1 small whole chicken or Cornish hen, about 2 lb",
+        "6 garlic cloves",
+        "2 slices ginger",
+        "1 teaspoon salt",
+        "A bundle of scallions",
+        "Cooked rice, plus salt and pepper or gochujang for dipping"
+      ],
+      "methods": [
+        "Put the chicken in a pot with the garlic, ginger, and salt. Add water until it is just covered.",
+        "Bring to a boil and skim off the foam. Lower the heat, cover, and simmer 45 to 50 minutes, until a leg wiggles loose.",
+        "Lay the scallions on top for the last 5 minutes.",
+        "Pull the meat apart at the table. Dip it in salt and pepper or gochujang, and drink the broth with rice."
+      ],
+      "tips": [
+        "A Cornish hen fits a small pot and cooks faster than a full-size chicken.",
+        "Skim the foam in the first few minutes for a clear broth.",
+        "Save the leftover broth. Simmer it with rice the next morning for porridge."
+      ],
+      "results": "Tender enough to pull apart with chopsticks, and the broth was the real prize. I felt about 40 percent more ready for finals.",
+      "future": [
+        "Stuff the chicken with sticky rice",
+        "Add a few jujubes or a piece of ginseng if I can find them"
+      ],
       "photos": [
         {
           "src": "photos/clay-pot-chicken-1.jpg"
@@ -382,13 +711,14 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "kimchi-pancake",
       "no": 16,
       "title": "Kimchi Pancake",
-      "story": "Kimchijeon, the crisp Korean pancake made from well-aged kimchi, with dipping sauce on the side.",
+      "when": "rainy day",
+      "story": "In Korea, rain means pancakes. People say the sizzle in the pan sounds like rain, and the rule is not optional. It rained all Saturday, I had a jar of kimchi that was getting too sour, and fifteen minutes later this was on a plate.",
       "tags": [
         "korean",
         "crispy"
@@ -396,13 +726,25 @@
       "time": "15 min",
       "wash": "2",
       "effort": "Low",
-      "methods": [
-        "Chop 1 cup of well-fermented kimchi. Mix it with 1/2 cup flour, 3 tablespoons kimchi juice, and 1/4 cup cold water.",
-        "Heat 2 tablespoons of oil in a nonstick pan over medium-high heat.",
-        "Pour in the batter and press it thin with a spatula. Cook 3 to 4 minutes, until the edges crisp.",
-        "Flip and cook 2 to 3 minutes more. Add a little oil around the edge if the pan looks dry."
+      "ingredients": [
+        "1 cup well-fermented kimchi, chopped, plus 3 tablespoons of its juice",
+        "1/2 cup flour",
+        "1/4 cup cold water",
+        "2 tablespoons oil",
+        "For dipping: 1 tablespoon soy sauce, 1 teaspoon vinegar, a pinch of chili flakes and sesame seeds"
       ],
-      "results": "Deeply browned outside, with big pieces of kimchi all through it.",
+      "methods": [
+        "Mix the kimchi, kimchi juice, flour, and cold water into a thick batter.",
+        "Heat the oil in a nonstick pan over medium-high heat.",
+        "Pour in the batter and press it thin with a spatula. Cook 3 to 4 minutes, until the edges crisp.",
+        "Flip and cook 2 to 3 minutes more. Add a little oil around the edge if the pan looks dry. Stir the dipping sauce together while it finishes."
+      ],
+      "tips": [
+        "Use cold water. It makes the edges crisper.",
+        "Be generous with the oil and press the pancake thin.",
+        "Sour kimchi is better here than fresh."
+      ],
+      "results": "Deeply browned and crisp at the edges, with big pieces of kimchi all through it. The first one came out thick, more like a patty.",
       "future": [
         "Spread the batter thinner so the middle crisps too",
         "Turn the heat down a little for more even color"
@@ -417,23 +759,43 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     },
     {
       "id": "coffee",
       "no": 17,
       "title": "Layered Coffee",
-      "story": "Coffee on top, something orange at the bottom. The chef will explain.",
+      "when": "deadline morning",
+      "story": "Some mornings need more than regular coffee. This one has a sweet orange layer of Thai tea at the bottom and strong coffee floating on top. You look at it for a second, then stir it and get to work.",
       "tags": [
         "drink",
         "coffee"
       ],
-      "time": "",
-      "wash": "",
-      "effort": "",
-      "methods": [],
-      "results": "",
-      "future": [],
+      "time": "5 min",
+      "wash": "1",
+      "effort": "Low",
+      "ingredients": [
+        "1/2 cup strong Thai tea, cooled",
+        "1 tablespoon sweetened condensed milk",
+        "1/2 cup strong coffee or 2 shots of espresso",
+        "Ice, if you want it cold"
+      ],
+      "methods": [
+        "Stir the condensed milk into the Thai tea and pour it into a glass.",
+        "Shake or whisk the coffee until it is frothy.",
+        "Pour the coffee slowly over the back of a spoon so it floats on top.",
+        "Admire the layers for a second, then stir and drink."
+      ],
+      "tips": [
+        "Pouring over the back of a spoon is what keeps the layers apart.",
+        "The sweeter the bottom layer, the better it holds the coffee up.",
+        "Make the Thai tea the night before and keep it in the fridge."
+      ],
+      "results": "Sweet, strong, and a little ridiculous. I was awake until the deadline and for several hours after.",
+      "future": [
+        "Try it over ice",
+        "Use a little less condensed milk"
+      ],
       "photos": [
         {
           "src": "photos/coffee-1.jpg"
@@ -441,7 +803,7 @@
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:15:00.000Z"
+      "updatedAt": "2026-12-07T04:40:00.000Z"
     }
   ]
 }
