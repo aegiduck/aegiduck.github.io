@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aegiduck Apartment Cooking</title>
+<meta name="description" content="Tiny stories from a tiny apartment kitchen. Fancy dinner, grad student hours.">
+<!-- Only needed on a custom domain: <meta name="gh-repo" content="owner/repository"> -->
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: a one-screen stack of story cards that swipe sideways. Chunky outlined sticker cards on butter yellow, one dish per card, and a duckling chef who reacts on each one. Single light theme by choice. */
+  --bg:#FFF3C4; --card:#FFFDF6; --ink:#4A2F1B; --muted:#7A5C46; --yolk:#FFD23F; --beak:#FF8A3D; --mint:#BDEBD3; --pink:#FFC6D3; --lilac:#DCD0FF; --sky:#BFE4FF;
+  --display:"DynaPuff","Baloo 2","Comic Sans MS",system-ui,sans-serif; --body:"Nunito","Quicksand","Trebuchet MS",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.75) 2.2px,transparent 2.8px) 0 0/24px 24px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow:hidden;overflow-wrap:break-word}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beak);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.app{height:100%;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:8px clamp(14px,3vw,30px) 4px}
+.brand{display:flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:24px;line-height:1;text-decoration:none;flex:1;min-width:0}
+.brand .duck{width:38px;height:auto;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink);font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.solid{background:var(--beak);color:#fff;text-shadow:0 1px 0 rgba(74,47,27,.55)}
+.btn.quiet{min-height:44px;padding:0 14px;border-width:2px;box-shadow:none;font-size:14px;background:transparent}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.quiet:active{transform:none;box-shadow:none}
+.btn[disabled]{opacity:.5;cursor:default}
+.segs{display:flex;gap:4px;list-style:none;margin:0;padding:0 clamp(14px,3vw,30px)}
+.segs li{flex:1;min-width:0}
+.segs button{display:block;width:100%;height:18px;padding:6px 0;border:0;background:none;cursor:pointer}
+.segs button::before{content:"";display:block;height:6px;border-radius:9px;background:rgba(74,47,27,.16)}
+.segs button[data-on="true"]::before{background:var(--beak)}
+</style>
+<header class="bar">
+  <a class="brand" href="#cover" data-go="0"><span id="brand-duck"></span>aegiduck</a>
+  <button type="button" class="btn solid" id="new-btn" hidden>+ new story</button>
+  <button type="button" class="btn quiet" id="key-btn" hidden>editor</button>
+</header>
+<ol class="segs" id="segs" aria-label="Cards"></ol>
+
+<style>
+.deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-4px}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding:6px clamp(10px,2.5vw,30px) 14px}
+.card{min-height:calc(100% - 8px);border:3px solid var(--ink);border-radius:30px;box-shadow:0 7px 0 var(--ink);background:var(--card);padding:clamp(16px,3.5vw,40px)}
+.duck{display:block}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:7px 14px;font-family:var(--display);font-weight:600;font-size:16px;line-height:1.3}
+.bubble::before{content:"";position:absolute;left:-10px;bottom:13px;width:14px;height:14px;background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+
+/* cover */
+.cover{background:var(--yolk);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,52px);align-items:center}
+.hello{display:flex;align-items:flex-end;gap:8px}
+.hello .duck{width:clamp(96px,14vw,150px);height:auto;animation:bob 2.6s ease-in-out infinite}
+.hello .bubble{margin-bottom:26px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.wordmark{font-family:var(--display);font-weight:700;font-size:clamp(54px,11vw,128px);line-height:1;letter-spacing:-.02em;text-shadow:0 5px 0 #fff;margin-top:4px}
+.thesis{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 18px;font-family:var(--display);font-weight:600;font-size:clamp(17px,2.2vw,22px);transform:rotate(-2deg);margin-top:16px}
+.about{max-width:30em;font-weight:600;margin:16px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;background:rgba(255,255,255,.55);border:3px solid var(--ink);border-radius:24px;padding:12px}
+.grid a{position:relative;display:block;aspect-ratio:1/1;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;text-decoration:none}
+.grid img{display:block;width:100%;height:100%;object-fit:cover}
+.grid span{position:absolute;left:4px;bottom:4px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 6px;font-family:var(--display);font-size:11px;line-height:1.5}
+.grid a:hover{transform:rotate(-3deg) scale(1.05)}
+.fine{grid-column:1/-1;font-size:13px;font-weight:700;line-height:1.45;color:var(--ink)}
+@media (max-width:820px){.cover{grid-template-columns:1fr;align-items:start}}
+
+/* dish card */
+.slide:nth-child(5n+2) .card{--tint:var(--mint)}
+.slide:nth-child(5n+3) .card{--tint:var(--pink)}
+.slide:nth-child(5n+4) .card{--tint:var(--lilac)}
+.slide:nth-child(5n) .card{--tint:var(--sky)}
+.slide:nth-child(5n+1) .card{--tint:var(--yolk)}
+.dish-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,52px);max-width:1040px;margin:0 auto;align-items:start}
+.pic{position:sticky;top:4px;background:var(--tint);border:3px solid var(--ink);border-radius:26px;padding:clamp(14px,2.6vw,26px)}
+.pic::before,.pic::after{content:"";position:absolute;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.pic::before{top:-16px;right:20px;width:38px;height:38px;background:var(--beak)}
+.pic::after{bottom:10px;right:12px;width:22px;height:22px;background:#fff}
+.frame{border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;transform:rotate(-2deg)}
+.slide:nth-child(odd) .frame{transform:rotate(1.6deg)}
+.shot,.noshot{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.noshot{display:grid;place-items:center;font-family:var(--display);color:var(--muted)}
+.frame.noimg .shot{visibility:hidden}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.thumbs button{width:58px;height:58px;padding:0;border:2.5px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;opacity:.6}
+.thumbs button:hover,.thumbs button[aria-pressed="true"]{opacity:1}
+.thumbs button[aria-pressed="true"]{box-shadow:0 3px 0 var(--ink)}
+.thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.txt{min-width:0;max-width:34em}
+.no{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);font-size:15px;color:var(--muted)}
+.draft{display:inline-block;background:var(--pink);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;transform:rotate(-3deg)}
+.title{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.6vw,50px);line-height:1.08;text-wrap:balance;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:14px}
+.chips li{border:2px solid var(--ink);border-radius:999px;padding:1px 12px;background:#fff;font-weight:800;font-size:14px}
+.chips li.fact{background:var(--yolk)}
+.story{font-size:19px;line-height:1.55;font-weight:600;margin-top:16px}
+.more{margin-top:18px}
+.more summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--ink);font-family:var(--display);font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:20px;line-height:1}
+.more[open] summary::after{content:"-"}
+.more h3{font-family:var(--display);font-weight:600;font-size:17px;margin:20px 0 8px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);align-items:baseline}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--yolk);border:2px solid var(--ink);font-family:var(--display);font-size:13px}
+.next{list-style:none;display:grid;gap:6px}
+.next li{display:grid;grid-template-columns:2em minmax(0,1fr);align-items:baseline}
+.next li::before{content:"";width:13px;height:13px;border:2.5px solid var(--ink);border-radius:4px;background:#fff;transform:translateY(1px)}
+.says{display:flex;align-items:flex-end;gap:8px;margin-top:22px}
+.says .duck{width:78px;height:auto;flex:none}
+.says .bubble{margin-bottom:22px}
+.edit{margin-top:20px}
+@media (max-width:820px){.dish-in{grid-template-columns:1fr}.pic{position:relative;top:0;max-width:440px}}
+</style>
+<main class="deck" id="deck" tabindex="0" aria-label="Story cards. Swipe sideways or use the arrow keys."></main>
+
+<style>
+.pager{display:flex;align-items:center;justify-content:center;gap:16px;padding:2px 14px 12px}
+.arrow{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink);font-family:var(--display);font-size:20px;line-height:1;cursor:pointer}
+.arrow:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.arrow[disabled]{opacity:.35;cursor:default}
+#count{font-family:var(--display);font-size:15px;min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+#note{font-size:13px;font-weight:700;color:var(--muted);text-align:center;padding:0 14px 6px}
+</style>
+<p id="note" hidden></p>
+<nav class="pager" aria-label="Pages">
+  <button type="button" class="arrow" id="prev" aria-label="Previous card">&larr;</button>
+  <span id="count">start</span>
+  <button type="button" class="arrow" id="next" aria-label="Next card">&rarr;</button>
+</nav>
+
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(74,47,27,.55);display:grid;place-items:center;padding:12px}
+.panel{width:100%;max-width:640px;max-height:100%;overflow-y:auto;background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:clamp(18px,4vw,30px)}
+.panel h2{font-family:var(--display);font-weight:600;font-size:28px;line-height:1.2}
+.panel .lead{color:var(--muted);font-weight:600;font-size:15px;margin-top:4px}
+.panel ol.how{margin:14px 0 0 1.3em;display:grid;gap:6px;font-weight:600;font-size:15px}
+.form{display:grid;gap:14px;margin-top:18px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:5px;min-width:0}
+.field label,.field .lab{font-family:var(--display);font-size:14px}
+.field input[type=text],.field input[type=password],.field select,.field textarea{width:100%;border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:10px 12px;min-height:46px}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.hint{font-size:13px;font-weight:600;color:var(--muted)}
+.ed-photos{list-style:none;display:grid;gap:8px}
+.ed-photos li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center}
+.ed-photos img{width:56px;height:56px;object-fit:cover;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
+.ed-photos .x{min-height:46px;padding:0 12px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--beak)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.actions .spacer{flex:1}
+.btn.danger{color:#B3261E;border-color:#B3261E;box-shadow:0 4px 0 #B3261E}
+.status{font-size:14px;font-weight:700;color:#B3261E;min-height:1.4em}
+.progress{font-size:14px;font-weight:700;color:var(--muted);min-height:1.4em}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:11;max-width:calc(100% - 24px);background:var(--ink);color:#fff;font-family:var(--display);font-size:15px;padding:9px 18px;border-radius:22px;text-align:center}
+@media (max-width:520px){.row3{grid-template-columns:1fr}}
+</style>
+
+<div class="sheet" id="keysheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="key-h">
+    <h2 id="key-h">editor sign-in</h2>
+    <p class="lead">Readers never need this. Editing saves straight to this site's GitHub repository, so an editor needs a GitHub account that can write to it, plus a key.</p>
+    <ol class="how">
+      <li>Ask the site owner to add your GitHub account to the repository.</li>
+      <li><a id="key-link" href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=aegiduck%20editor" target="_blank" rel="noopener">Create a key on GitHub</a>. Make sure the public_repo box is ticked, pick an expiry date, and press Generate token.</li>
+      <li>Copy the key and paste it below.</li>
+    </ol>
+    <form class="form" id="key-form" novalidate>
+      <div class="field"><label for="f-key">Your key</label><input type="password" id="f-key" autocomplete="off" spellcheck="false"></div>
+      <p class="hint">The key is kept in this browser only and is sent only to GitHub. Signing out removes it.</p>
+      <p class="status" id="key-status" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="btn solid" id="key-save">sign in</button>
+        <button type="button" class="btn" id="key-cancel">cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="sheet" id="editor" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ed-h">
+    <h2 id="ed-h">new story</h2>
+    <p class="lead">Write it the way you would text a friend. Only the name is required.</p>
+    <form class="form" id="ed-form" novalidate>
+      <div class="field"><label for="f-title">Dish name</label><input type="text" id="f-title" maxlength="80" autocomplete="off"></div>
+      <div class="field"><label for="f-story">The story</label><textarea id="f-story" maxlength="600" placeholder="What is it, and what happened?"></textarea></div>
+      <div class="field"><label for="f-tags">Tags, separated by commas</label><input type="text" id="f-tags" maxlength="100" placeholder="noodles, spicy" autocomplete="off"></div>
+      <div class="row3">
+        <div class="field"><label for="f-time">Time</label><input type="text" id="f-time" maxlength="40" placeholder="15 min" autocomplete="off"></div>
+        <div class="field"><label for="f-wash">Dishes to wash</label><input type="text" id="f-wash" maxlength="20" inputmode="numeric" placeholder="2" autocomplete="off"></div>
+        <div class="field"><label for="f-effort">Effort</label><select id="f-effort"><option value="">Not set</option><option>Low</option><option>Medium</option><option>High</option></select></div>
+      </div>
+      <div class="field"><label for="f-methods">How to make it, one step per line</label><textarea id="f-methods"></textarea></div>
+      <div class="field"><label for="f-results">The verdict</label><textarea id="f-results" maxlength="900" placeholder="How did it turn out?"></textarea></div>
+      <div class="field"><label for="f-future">Next time, one idea per line</label><textarea id="f-future"></textarea></div>
+      <div class="field">
+        <span class="lab">Photos, first one is the main picture</span>
+        <ul class="ed-photos" id="ed-photos"></ul>
+        <input type="file" id="f-files" accept="image/*" multiple>
+        <p class="hint">Up to 6 photos. They are resized, and their location data is dropped, before upload.</p>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="f-no">Card number</label><input type="text" id="f-no" maxlength="3" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <label class="check" for="f-draft"><input type="checkbox" id="f-draft"><span>Still the duck's draft. Untick once these are your own words.</span></label>
+      <p class="progress" id="ed-progress" role="status"></p>
+      <p class="status" id="ed-status" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="btn solid" id="ed-save">save</button>
+        <button type="button" class="btn" id="ed-cancel">cancel</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn danger" id="ed-delete" hidden>delete</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+"use strict";
+
+const DATA = "data/stories.json";          /* every story lives in this one file */
+const KEY = "aegiduck.editor.key";         /* where an editor's GitHub key is kept, in their own browser */
+const API = "https://api.github.com";
+const SAYS = ["nom nom nom", "chef's kiss", "ooh, shiny", "one more bite", "smells amazing", "save me some", "quack, yes", "still thinking about it"];
+const MOODS = ["yum", "wow", "hi"];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- the duckling chef, drawn here so no picture file is needed ---------- */
+function duck(mood) {
+  const I = "#4A2F1B", S = `stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+  const eye = x => mood === "yum"
+    ? `<path d="M${x - 7} 53 q7 -9 14 0" fill="none" ${S}/>`
+    : `<ellipse cx="${x}" cy="50" rx="6.5" ry="8.5" fill="${I}"/><circle cx="${x + 2.4}" cy="46.6" r="2.7" fill="#fff"/><circle cx="${x - 2.2}" cy="53.4" r="1.3" fill="#fff"/>`;
+  const beak = mood === "yum"
+    ? `<path d="M50 63 Q60 83 70 63 Z" fill="#E4572E" ${S}/><circle cx="60" cy="70.5" r="3.4" fill="#FF9DB0"/><ellipse cx="60" cy="62" rx="11.5" ry="5" fill="#FF8A3D" ${S}/>`
+    : `<ellipse cx="60" cy="64" rx="11.5" ry="6" fill="#FF8A3D" ${S}/><path d="M52 64.5 Q60 68 68 64.5" fill="none" stroke="${I}" stroke-width="2" stroke-linecap="round"/>`;
+  const wing = mood === "hi"
+    ? `<ellipse cx="97" cy="80" rx="8" ry="14" transform="rotate(-48 97 80)" fill="#FFD84D" ${S}/>`
+    : `<ellipse cx="89" cy="100" rx="8.5" ry="13" transform="rotate(-18 89 100)" fill="#FFD84D" ${S}/>`;
+  const star = (x, y) => `<path d="M${x} ${y - 8} l2.4 5.6 l5.6 2.4 l-5.6 2.4 l-2.4 5.6 l-2.4 -5.6 l-5.6 -2.4 l5.6 -2.4 z" fill="#fff" stroke="${I}" stroke-width="2" stroke-linejoin="round"/>`;
+  return `<svg class="duck" viewBox="0 -12 120 144" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="48" cy="125" rx="9" ry="4.5" fill="#FF8A3D" ${S}/><ellipse cx="72" cy="125" rx="9" ry="4.5" fill="#FF8A3D" ${S}/>
+    <ellipse cx="31" cy="100" rx="8.5" ry="13" transform="rotate(18 31 100)" fill="#FFD84D" ${S}/>${wing}
+    <ellipse cx="60" cy="102" rx="29" ry="23" fill="#FFD84D" ${S}/>
+    <circle cx="60" cy="52" r="36" fill="#FFD84D" ${S}/>
+    <path d="M36 80 Q60 94 84 80 Q60 106 36 80 Z" fill="#BDEBD3" ${S}/>
+    <g transform="rotate(-9 60 16)"><circle cx="46" cy="9" r="11" fill="#fff" ${S}/><circle cx="74" cy="9" r="11" fill="#fff" ${S}/><circle cx="60" cy="4" r="13" fill="#fff" ${S}/><rect x="41" y="13" width="38" height="12" rx="4" fill="#fff" ${S}/></g>
+    ${eye(46)}${eye(74)}
+    <ellipse cx="34" cy="62" rx="6" ry="4" fill="#FF9DB0" opacity=".85"/><ellipse cx="86" cy="62" rx="6" ry="4" fill="#FF9DB0" opacity=".85"/>
+    ${beak}${mood === "wow" ? star(12, 34) + star(108, 28) : ""}
+  </svg>`;
+}
+$("brand-duck").innerHTML = duck("smile");
+
+/* ---------- data: the stories file is treated as untrusted text ---------- */
+const str = (v, max) => (typeof v === "string" ? v : typeof v === "number" ? String(v) : "").slice(0, max);
+const lines = (v, max, cap) => (Array.isArray(v) ? v : []).filter(x => typeof x === "string" && x.trim()).slice(0, cap || 20).map(x => x.trim().slice(0, max));
+const okPhoto = s => typeof s === "string" && /^photos\/[A-Za-z0-9._-]+$/.test(s);
+function norm(d, i) {
+  d = d && typeof d === "object" ? d : {};
+  return {
+    id: /^[A-Za-z0-9_-]{1,60}$/.test(d.id) ? d.id : "story-" + (i + 1),
+    no: Number.isFinite(d.no) ? Math.max(0, Math.min(999, Math.round(d.no))) : 0,
+    title: str(d.title, 80).trim() || "Untitled", story: str(d.story, 600), tags: lines(d.tags, 24, 5),
+    time: str(d.time, 40), wash: str(d.wash, 20), effort: ["Low", "Medium", "High"].includes(d.effort) ? d.effort : "",
+    methods: lines(d.methods, 400), results: str(d.results, 900), future: lines(d.future, 240),
+    photos: (Array.isArray(d.photos) ? d.photos : []).filter(p => p && okPhoto(p.src)).slice(0, 6).map(p => ({ src: p.src, cap: str(p.cap, 140) })),
+    draft: d.draft !== false, createdAt: str(d.createdAt, 40)
+  };
+}
+const localPhotos = new Map();             /* photos this browser just uploaded, shown before the site republishes */
+const thumbPath = src => src.replace(/^photos\//, "photos/t-");
+const photoUrl = p => localPhotos.get(p.src) || p.src;
+const thumbUrl = p => localPhotos.get(thumbPath(p.src)) || thumbPath(p.src);
+const photoAlt = (d, p) => p.cap || d.title;
+
+let dishes = [], loaded = false;
+let repo = null, branch = "main", key = "", canEdit = false;
+let index = 0, here = "cover", jumpTo = null, lastSig = "", started = false;
+
+/* ---------- render ---------- */
+const deck = $("deck");
+
+function coverHtml() {
+  const tiles = dishes.map((d, i) => `
+        <a href="#no-${pad(d.no)}" data-go="${i + 1}" aria-label="${esc(d.title)}">${d.photos.length ? `<img src="${esc(thumbUrl(d.photos[0]))}" alt="" loading="lazy">` : ""}<span>${pad(d.no)}</span></a>`).join("");
+  const empty = !loaded ? "Loading the stories…" : "No stories yet." + (canEdit ? " Use new story to add the first one." : "");
+  return `
+  <section class="slide" id="cover">
+    <div class="card cover">
+      <div>
+        <div class="hello">${duck("hi")}<p class="bubble">hi! i cook, you swipe.</p></div>
+        <h1 class="wordmark">aegiduck</h1>
+        <p class="thesis">fancy dinner, grad student hours</p>
+        <p class="about">Tiny stories from a tiny apartment kitchen. Food that looks expensive and takes less time than a problem set. Peer reviewed, meaning we ate it.</p>
+        ${dishes.length ? `<button type="button" class="btn" data-go="1">start swiping &rarr;</button>` : ""}
+      </div>
+      <nav class="grid" aria-label="All dishes">
+        ${dishes.length ? tiles : `<p class="fine">${empty}</p>`}
+        ${dishes.some(d => d.draft) ? `<p class="fine">Cards marked duck's draft were captioned from the photo. The real stories are on their way.</p>` : ""}
+      </nav>
+    </div>
+  </section>`;
+}
+
+function dishHtml(d, i) {
+  const ph = d.photos;
+  const pic = ph.length ? `
+          <div class="frame"><img class="shot" src="${esc(photoUrl(ph[0]))}" alt="${esc(photoAlt(d, ph[0]))}"${i ? ` loading="lazy"` : ""}></div>
+          ${ph.length > 1 ? `<div class="thumbs">${ph.map((p, k) => `
+            <button type="button" data-thumb="${k}" aria-pressed="${k === 0}" aria-label="Show photo ${k + 1} of ${ph.length}"><img src="${esc(thumbUrl(p))}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}`
+    : `
+          <div class="frame"><div class="noshot">photo coming soon</div></div>`;
+  const facts = [d.time, d.wash ? d.wash + " to wash" : "", d.effort ? d.effort.toLowerCase() + " effort" : ""].filter(Boolean);
+  const chips = d.tags.map(t => `<li>${esc(t)}</li>`).join("") + facts.map(f => `<li class="fact">${esc(f)}</li>`).join("");
+  const more = d.methods.length || d.results || d.future.length;
+  return `
+  <section class="slide" id="no-${pad(d.no)}" data-id="${esc(d.id)}">
+    <div class="card">
+      <div class="dish-in">
+        <div class="pic">${pic}</div>
+        <article class="txt">
+          <p class="no">no. ${pad(d.no)}${d.draft ? ` <span class="draft">duck's draft</span>` : ""}</p>
+          <h2 class="title">${esc(d.title)}</h2>
+          ${chips ? `<ul class="chips">${chips}</ul>` : ""}
+          ${d.story ? `<p class="story">${esc(d.story)}</p>` : ""}
+          ${more ? `<details class="more"><summary>how to make it</summary>
+            ${d.methods.length ? `<h3>how to</h3><ol class="steps">${d.methods.map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol>` : ""}
+            ${d.results ? `<h3>the verdict</h3><p>${esc(d.results)}</p>` : ""}
+            ${d.future.length ? `<h3>next time</h3><ul class="next">${d.future.map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ul>` : ""}
+          </details>` : ""}
+          <div class="says">${duck(MOODS[i % MOODS.length])}<p class="bubble">${SAYS[i % SAYS.length]}</p></div>
+          ${canEdit ? `<button type="button" class="btn edit" data-edit="${esc(d.id)}">edit this story</button>` : ""}
+        </article>
+      </div>
+    </div>
+  </section>`;
+}
+
+function render() {
+  $("new-btn").hidden = !canEdit;
+  $("key-btn").hidden = !repo;
+  $("key-btn").textContent = canEdit ? "sign out" : "editor";
+  const sig = JSON.stringify([dishes, canEdit, loaded]);
+  if (sig === lastSig) return;
+  lastSig = sig;
+  deck.innerHTML = coverHtml() + dishes.map(dishHtml).join("");
+  const n = dishes.length + 1;
+  $("segs").innerHTML = n <= 30 ? Array.from({ length: n }, (_, i) =>
+    `<li><button type="button" data-go="${i}" aria-label="${i ? "Card " + i : "Cover"}"></button></li>`).join("") : "";
+  let i = here === "cover" ? 0 : dishes.findIndex(d => d.id === here) + 1;
+  if (jumpTo) { const j = dishes.findIndex(d => d.id === jumpTo); if (j >= 0) { i = j + 1; jumpTo = null; } }
+  if (here !== "cover" && i === 0) i = Math.min(index, n - 1);
+  deck.scrollLeft = i * deck.clientWidth;
+  setIndex(i, true);
+}
+function setStories(list) {
+  dishes = (Array.isArray(list) ? list : []).map(norm).sort((a, b) => a.no - b.no || a.id.localeCompare(b.id));
+  loaded = true;
+  render();
+}
+
+/* ---------- paging ---------- */
+function setIndex(i, force) {
+  const n = dishes.length + 1;
+  i = Math.max(0, Math.min(n - 1, i));
+  if (i === index && !force) return;
+  index = i;
+  here = i === 0 ? "cover" : dishes[i - 1].id;
+  $("count").textContent = i === 0 ? "start" : pad(i) + " / " + pad(n - 1);
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === n - 1;
+  document.querySelectorAll("#segs button").forEach((b, k) => {
+    b.dataset.on = String(k <= i);
+    b.setAttribute("aria-current", String(k === i));
+  });
+  if (started) { try { history.replaceState(null, "", i === 0 ? "#cover" : "#no-" + pad(dishes[i - 1].no)); } catch (_) {} }
+}
+function go(i, instant) {
+  const n = dishes.length + 1;
+  i = Math.max(0, Math.min(n - 1, i));
+  deck.scrollTo({ left: i * deck.clientWidth, behavior: instant || reduce ? "auto" : "smooth" });
+  if (instant || reduce) setIndex(i);
+}
+let raf = 0;
+deck.addEventListener("scroll", () => {
+  if (raf) return;
+  raf = requestAnimationFrame(() => { raf = 0; setIndex(Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth))); });
+}, { passive: true });
+window.addEventListener("resize", () => { deck.scrollLeft = index * deck.clientWidth; });
+$("prev").addEventListener("click", () => go(index - 1));
+$("next").addEventListener("click", () => go(index + 1));
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (g) { e.preventDefault(); go(Number(g.dataset.go)); return; }
+  const t = e.target.closest("[data-thumb]");
+  if (t) {
+    const slide = t.closest(".slide"), d = dishes.find(x => x.id === slide.dataset.id), k = Number(t.dataset.thumb);
+    if (!d || !d.photos[k]) return;
+    const shot = slide.querySelector(".shot");
+    slide.querySelector(".frame").classList.remove("noimg");
+    delete shot.dataset.tried;
+    shot.src = photoUrl(d.photos[k]); shot.alt = photoAlt(d, d.photos[k]);
+    slide.querySelectorAll("[data-thumb]").forEach(b => b.setAttribute("aria-pressed", String(b === t)));
+    return;
+  }
+  const ed = e.target.closest("[data-edit]");
+  if (ed) openEditor(ed.dataset.edit);
+});
+/* A photo saved a moment ago is not on the published site yet: fetch it straight from the repository once. */
+document.addEventListener("error", e => {
+  const im = e.target;
+  if (!(im instanceof HTMLImageElement)) return;
+  const src = im.getAttribute("src") || "";
+  if (repo && okPhoto(src) && !im.dataset.tried) {
+    im.dataset.tried = "1";
+    im.src = "https://raw.githubusercontent.com/" + repo.owner + "/" + repo.name + "/" + encodeURIComponent(branch) + "/" + src;
+    return;
+  }
+  if (im.classList.contains("shot")) im.closest(".frame").classList.add("noimg");
+}, true);
+document.addEventListener("keydown", e => {
+  if (!$("editor").hidden) { if (e.key === "Escape" && !busy) closeEditor(); return; }
+  if (!$("keysheet").hidden) { if (e.key === "Escape" && !busy) $("keysheet").hidden = true; return; }
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
+});
+function fromHash(instant) {
+  const h = location.hash.slice(1);
+  if (h === "cover") return go(0, instant);
+  const m = /^no-(\d+)$/.exec(h);
+  if (!m) return;
+  const j = dishes.findIndex(d => d.no === Number(m[1]));
+  if (j >= 0) go(j + 1, instant);
+}
+window.addEventListener("hashchange", () => fromHash(false));
+
+/* ---------- small messages ---------- */
+function note(text) { $("note").textContent = text; $("note").hidden = !text; }
+let toastTimer = 0;
+function toast(text) {
+  const t = $("toast"); t.textContent = text; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 4200);
+}
+
+/* ---------- GitHub: where this site's files live, and how an editor saves to them ---------- */
+function findRepo() {
+  const meta = document.querySelector('meta[name="gh-repo"]');
+  const forced = String(window.GH_REPO || (meta && meta.content) || "").trim();
+  if (/^[\w.-]+\/[\w.-]+$/.test(forced)) { const [owner, name] = forced.split("/"); return { owner, name }; }
+  const m = /^([\w-]+)\.github\.io$/i.exec(location.hostname);
+  if (!m) return null;
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  return { owner: m[1], name: seg && !/\.html?$/i.test(seg) ? seg : m[1] + ".github.io" };
+}
+async function gh(path, opt) {
+  opt = opt || {};
+  let r;
+  try {
+    r = await fetch(API + path, { method: opt.method || "GET", body: opt.body, cache: "no-store",
+      headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + key, "X-GitHub-Api-Version": "2022-11-28" } });
+  } catch (_) { throw { code: "network" }; }
+  if (!r.ok) throw { code: "http", status: r.status };
+  return r.status === 204 ? null : r.json();
+}
+const filePath = p => "/repos/" + repo.owner + "/" + repo.name + "/contents/" + p.split("/").map(encodeURIComponent).join("/");
+const toB64 = bytes => { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+const textB64 = t => toB64(new TextEncoder().encode(t));
+const b64Text = b => new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+async function readSaved() {
+  let f;
+  try { f = await gh(filePath(DATA) + "?ref=" + encodeURIComponent(branch)); }
+  catch (e) { if (e.status === 404) return { sha: null, list: [] }; throw e; }
+  let list = [];
+  try { const j = JSON.parse(b64Text(f.content || "")); if (Array.isArray(j.stories)) list = j.stories; } catch (_) { throw { code: "badfile" }; }
+  return { sha: f.sha, list };
+}
+/* Read the newest list, apply one change, save. If someone else saved in between, read again and retry. */
+async function saveStories(change, message) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const cur = await readSaved();
+    const next = change(cur.list.slice());
+    const body = { message, branch, content: textB64(JSON.stringify({ stories: next }, null, 2) + "\n") };
+    if (cur.sha) body.sha = cur.sha;
+    try { await gh(filePath(DATA), { method: "PUT", body: JSON.stringify(body) }); return next; }
+    catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
+  }
+  throw { code: "conflict" };
+}
+async function putPhoto(path, blob, message) {
+  const content = toB64(new Uint8Array(await blob.arrayBuffer()));
+  await gh(filePath(path), { method: "PUT", body: JSON.stringify({ message, branch, content }) });
+}
+async function dropPhoto(path) {
+  if (!okPhoto(path)) return;
+  try {
+    const f = await gh(filePath(path) + "?ref=" + encodeURIComponent(branch));
+    await gh(filePath(path), { method: "DELETE", body: JSON.stringify({ message: "Remove photo", branch, sha: f.sha }) });
+  } catch (_) {}
+}
+async function checkKey() {
+  const info = await gh("/repos/" + repo.owner + "/" + repo.name);
+  if (!info.permissions || !info.permissions.push) throw { code: "noaccess" };
+  branch = info.default_branch || "main";
+}
+function why(err) {
+  const c = err && err.code, s = err && err.status;
+  if (c === "unreadable") return "That photo could not be read. Try a JPG or PNG.";
+  if (c === "network") return "GitHub could not be reached. Check your connection and try again.";
+  if (c === "noaccess") return "This key works, but your GitHub account cannot write to this site yet. Ask the owner to add you.";
+  if (c === "conflict") return "Someone else was saving at the same moment. Try again.";
+  if (c === "badfile") return "The stories file on GitHub is not valid right now. Fix it there before saving here.";
+  if (s === 401) return "GitHub did not accept this key. It may be mistyped or expired.";
+  if (s === 403) return "GitHub refused this. The key may lack the public_repo box, or too many requests were sent.";
+  if (s === 404) return "GitHub could not find this site's repository with this key.";
+  return "This did not save. Try again in a moment.";
+}
+
+/* ---------- editor sign-in ---------- */
+let busy = false;
+function forgetKey() { key = ""; canEdit = false; try { localStorage.removeItem(KEY); } catch (_) {} }
+$("key-btn").addEventListener("click", () => {
+  if (canEdit) { forgetKey(); render(); toast("signed out. the key is gone from this browser."); return; }
+  $("f-key").value = ""; $("key-status").textContent = ""; $("keysheet").hidden = false; $("f-key").focus();
+});
+$("key-cancel").addEventListener("click", () => { if (!busy) $("keysheet").hidden = true; });
+$("key-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return;
+  const typed = $("f-key").value.trim();
+  if (!typed) { $("key-status").textContent = "Paste your key first."; return; }
+  busy = true; $("key-save").disabled = true; $("key-save").textContent = "checking…"; $("key-status").textContent = "";
+  key = typed;
+  try {
+    await checkKey();
+    canEdit = true;
+    let kept = true;
+    try { localStorage.setItem(KEY, key); } catch (_) { kept = false; }
+    $("keysheet").hidden = true; $("f-key").value = "";
+    try { setStories((await readSaved()).list); } catch (_) { render(); }
+    toast(kept ? "signed in. you can edit now." : "signed in for this visit only. this browser would not keep the key.");
+  } catch (err) { key = ""; canEdit = false; $("key-status").textContent = why(err); }
+  busy = false; $("key-save").disabled = false; $("key-save").textContent = "sign in";
+});
+
+/* ---------- story editor (only after sign-in) ---------- */
+let armed = false;
+const ed = { id: null, items: [], removed: [] };
+const status = text => { $("ed-status").textContent = text || ""; };
+const progress = text => { $("ed-progress").textContent = text || ""; };
+const slug = t => t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "story";
+const rand = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+
+function openEditor(id) {
+  const d = id ? dishes.find(x => x.id === id) : null;
+  ed.id = d ? d.id : null; ed.removed = [];
+  ed.items = d ? d.photos.map(p => ({ old: true, photo: p, cap: p.cap })) : [];
+  $("ed-h").textContent = d ? "edit story no. " + pad(d.no) : "new story";
+  $("f-title").value = d ? d.title : "";
+  $("f-story").value = d ? d.story : "";
+  $("f-tags").value = d ? d.tags.join(", ") : "";
+  $("f-time").value = d ? d.time : "";
+  $("f-wash").value = d ? d.wash : "";
+  $("f-effort").value = d ? d.effort : "";
+  $("f-methods").value = d ? d.methods.join("\n") : "";
+  $("f-results").value = d ? d.results : "";
+  $("f-future").value = d ? d.future.join("\n") : "";
+  $("f-no").value = String(d ? d.no : dishes.reduce((m, x) => Math.max(m, x.no), 0) + 1);
+  $("f-draft").checked = d ? d.draft : false;
+  $("ed-delete").hidden = !d; armed = false; $("ed-delete").textContent = "delete";
+  status(""); progress(""); drawEdPhotos();
+  $("editor").hidden = false;
+  $("f-title").focus();
+}
+function closeEditor() {
+  ed.items.forEach(it => { if (it.preview) URL.revokeObjectURL(it.preview); });
+  ed.items = []; $("editor").hidden = true; $("f-files").value = "";
+}
+function drawEdPhotos() {
+  const ul = $("ed-photos");
+  ul.textContent = "";
+  ed.items.forEach((it, k) => {
+    const li = document.createElement("li");
+    const img = document.createElement("img");
+    img.alt = ""; img.src = it.old ? thumbUrl(it.photo) : it.preview;
+    const cap = document.createElement("input");
+    cap.type = "text"; cap.id = "f-cap-" + k; cap.maxLength = 140; cap.placeholder = "What is in this photo?"; cap.value = it.cap || "";
+    cap.setAttribute("aria-label", "Description of photo " + (k + 1));
+    cap.addEventListener("input", () => { it.cap = cap.value; });
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "x"; x.textContent = "remove";
+    x.addEventListener("click", () => {
+      if (busy) return;
+      if (it.old) ed.removed.push(it.photo.src);
+      if (it.preview) URL.revokeObjectURL(it.preview);
+      ed.items.splice(k, 1); drawEdPhotos();
+    });
+    li.append(img, cap, x); ul.append(li);
+  });
+}
+$("f-files").addEventListener("change", e => {
+  for (const f of e.target.files) {
+    if (ed.items.length >= 6) { status("Six photos is the limit for one story."); break; }
+    ed.items.push({ old: false, file: f, cap: "", preview: URL.createObjectURL(f) });
+  }
+  e.target.value = ""; drawEdPhotos();
+});
+
+/* Redrawing a photo on a canvas makes it smaller and leaves the camera's hidden data (such as location) behind. */
+async function shrink(file) {
+  let src;
+  try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (_) {
+    src = await new Promise((res, rej) => {
+      const im = new Image(), u = URL.createObjectURL(file);
+      im.onload = () => { URL.revokeObjectURL(u); res(im); };
+      im.onerror = () => { URL.revokeObjectURL(u); rej({ code: "unreadable" }); };
+      im.src = u;
+    });
+  }
+  const w = src.width, h = src.height;
+  const draw = (cw, ch, sx, sy, sw, sh, q) => {
+    const c = document.createElement("canvas"); c.width = cw; c.height = ch;
+    c.getContext("2d").drawImage(src, sx, sy, sw, sh, 0, 0, cw, ch);
+    return new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej({ code: "unreadable" })), "image/jpeg", q));
+  };
+  const s = Math.min(1, 1200 / Math.max(w, h)), side = Math.min(w, h);
+  return {
+    full: await draw(Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)), 0, 0, w, h, 0.84),
+    thumb: await draw(240, 240, (w - side) / 2, (h - side) / 2, side, side, 0.72)
+  };
+}
+const textLines = v => v.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 20);
+function setBusy(b) {
+  busy = b;
+  ["ed-save", "ed-cancel", "ed-delete"].forEach(id => { $(id).disabled = b; });
+  $("ed-save").textContent = b ? "saving…" : "save";
+}
+
+$("ed-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy || !canEdit) return;
+  const title = $("f-title").value.trim();
+  if (!title) { status("Give the dish a name first."); $("f-title").focus(); return; }
+  setBusy(true); status("");
+  try {
+    const fresh = ed.items.filter(it => !it.old).length;
+    let done = 0;
+    for (const it of ed.items) {
+      if (it.old) continue;
+      progress("Uploading photo " + (++done) + " of " + fresh + "…");
+      const made = await shrink(it.file), base = slug(title) + "-" + rand(6), path = "photos/" + base + ".jpg";
+      await putPhoto(path, made.full, "Add photo: " + title);
+      await putPhoto(thumbPath(path), made.thumb, "Add small photo: " + title);
+      localPhotos.set(path, URL.createObjectURL(made.full));
+      localPhotos.set(thumbPath(path), URL.createObjectURL(made.thumb));
+      if (it.preview) URL.revokeObjectURL(it.preview);
+      it.old = true; it.preview = null; it.photo = { src: path, cap: it.cap || "" };      /* a retry will not upload it twice */
+    }
+    progress("Saving the story…");
+    const cur = ed.id ? dishes.find(x => x.id === ed.id) : null;
+    const id = ed.id || slug(title) + "-" + rand(4);
+    const now = new Date().toISOString();
+    const typedNo = parseInt($("f-no").value, 10);
+    const body = {
+      id, no: Number.isFinite(typedNo) && typedNo > 0 ? Math.min(999, typedNo) : (cur ? cur.no : dishes.reduce((m, x) => Math.max(m, x.no), 0) + 1),
+      title: title.slice(0, 80), story: $("f-story").value.trim(),
+      tags: $("f-tags").value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean).slice(0, 5),
+      time: $("f-time").value.trim(), wash: $("f-wash").value.trim(), effort: $("f-effort").value,
+      methods: textLines($("f-methods").value), results: $("f-results").value.trim(), future: textLines($("f-future").value),
+      photos: ed.items.map(it => ({ src: it.photo.src, cap: (it.cap || "").trim().slice(0, 140) })),
+      draft: $("f-draft").checked, createdAt: (cur && cur.createdAt) || now, updatedAt: now
+    };
+    const next = await saveStories(list => {
+      const k = list.findIndex(x => x && x.id === id);
+      if (k >= 0) list[k] = body; else list.push(body);
+      return list;
+    }, (cur ? "Update story: " : "Add story: ") + body.title);
+    const gone = ed.removed.slice();
+    setBusy(false); closeEditor();
+    setStories(next);
+    const j = dishes.findIndex(x => x.id === id);
+    if (j >= 0) go(j + 1, true);
+    toast("saved! everyone else sees it in about a minute.");
+    for (const src of gone) { await dropPhoto(src); await dropPhoto(thumbPath(src)); }
+  } catch (err) { setBusy(false); progress(""); status(why(err)); }
+});
+$("ed-cancel").addEventListener("click", () => { if (!busy) closeEditor(); });
+$("ed-delete").addEventListener("click", async () => {
+  if (busy || !canEdit || !ed.id) return;
+  if (!armed) { armed = true; $("ed-delete").textContent = "tap again to delete for good"; return; }
+  const id = ed.id, d = dishes.find(x => x.id === id);
+  setBusy(true); status(""); progress("Deleting…");
+  try {
+    const next = await saveStories(list => list.filter(x => !(x && x.id === id)), "Remove story: " + (d ? d.title : id));
+    setBusy(false); closeEditor();
+    setStories(next);
+    toast("deleted. it disappears for everyone in about a minute.");
+    if (d) for (const p of d.photos) { await dropPhoto(p.src); await dropPhoto(thumbPath(p.src)); }
+  } catch (err) { setBusy(false); progress(""); status(why(err)); }
+});
+$("new-btn").addEventListener("click", () => openEditor(null));
+
+/* ---------- start ---------- */
+async function start() {
+  repo = findRepo();
+  render();
+  try {
+    const r = await fetch(DATA + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    const j = await r.json();
+    setStories(j && j.stories);
+  } catch (_) { loaded = true; lastSig = ""; render(); note("The stories could not be loaded. Refresh the page to try again."); }
+  fromHash(true);
+  started = true;
+  let saved = "";
+  try { saved = localStorage.getItem(KEY) || ""; } catch (_) {}
+  if (!repo || !saved) return;
+  key = saved;
+  try {
+    await checkKey();
+    canEdit = true;
+    try { setStories((await readSaved()).list); } catch (_) { render(); }
+  } catch (err) {
+    canEdit = false;
+    if (err && err.status === 401) { forgetKey(); note("Your editor key no longer works. Use editor to sign in again."); }
+    else key = "";
+    render();
+  }
+}
+start();
+})();
+</script>
+</body>
+</html>

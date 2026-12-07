@@ -1,0 +1,447 @@
+{
+  "stories": [
+    {
+      "id": "steak-ramen",
+      "no": 1,
+      "title": "Steak & Egg Cup Ramen",
+      "story": "Cup noodles, but make it fancy. Seared steak, a runny egg, scallions, and chili oil on top of a cup of instant ramen.",
+      "tags": [
+        "noodles",
+        "steak",
+        "egg"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/steak-ramen-1.jpg"
+        },
+        {
+          "src": "photos/steak-ramen-2.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "ratatouille",
+      "no": 2,
+      "title": "Spiral Ratatouille",
+      "story": "Thin slices of tomato, squash, and eggplant baked in a spiral. It looks like a tasting menu, and the oven does most of the work.",
+      "tags": [
+        "veggies",
+        "oven"
+      ],
+      "time": "15 min + 1 hr oven",
+      "wash": "2",
+      "effort": "Medium",
+      "methods": [
+        "Heat the oven to 375°F. Spread 1 cup of tomato sauce in an oven-safe pan and stir in 1 minced garlic clove.",
+        "Slice 1 zucchini, 1 yellow squash, 1 small eggplant, and 3 Roma tomatoes into thin rounds, about 1/8 inch.",
+        "Stand the slices in overlapping rows on the sauce, alternating colors. Drizzle with 2 tablespoons olive oil and season with salt, pepper, and dried thyme.",
+        "Cover with foil and bake 40 minutes. Uncover and bake 20 minutes more, until the edges brown."
+      ],
+      "results": "The spiral held its shape through the bake, and the tomato edges browned and wrinkled. It went to the table straight in the pan.",
+      "future": [
+        "Cut every slice to the same thickness so the spiral looks even",
+        "Keep the foil on a little longer so the top browns less"
+      ],
+      "photos": [
+        {
+          "src": "photos/ratatouille-1.jpg"
+        },
+        {
+          "src": "photos/ratatouille-2.jpg"
+        },
+        {
+          "src": "photos/ratatouille-3.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "gnocchi",
+      "no": 3,
+      "title": "Creamy Chicken Gnocchi",
+      "story": "Pillowy gnocchi and golden chicken in a cream sauce, with chives on top.",
+      "tags": [
+        "pasta night",
+        "chicken",
+        "creamy"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/gnocchi-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "kimchi-stew",
+      "no": 4,
+      "title": "Kimchi Dumpling Stew",
+      "story": "A bubbling pot of kimchi stew with dumplings and a soft egg in the middle.",
+      "tags": [
+        "soup",
+        "korean",
+        "spicy"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/kimchi-stew-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "ciabatta",
+      "no": 5,
+      "title": "Prosciutto Ciabatta",
+      "story": "Prosciutto, tomato, arugula, melty cheese, and pesto on a crusty ciabatta.",
+      "tags": [
+        "sandwich",
+        "prosciutto"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/ciabatta-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "deep-dish",
+      "no": 6,
+      "title": "Deep Dish Pizza",
+      "story": "Two deep dish pies with a tall golden crust. One slice went missing before the photo.",
+      "tags": [
+        "pizza",
+        "oven"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/deep-dish-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "fried-rice",
+      "no": 7,
+      "title": "Chili Crisp Fried Rice",
+      "story": "Egg fried rice, domed like a restaurant plate, with chili crisp and scallions on top.",
+      "tags": [
+        "rice",
+        "egg",
+        "spicy"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/fried-rice-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "berry-cake",
+      "no": 8,
+      "title": "Berry Cream Cake",
+      "story": "A cake hiding under strawberries, blackberries, blueberries, and raspberries.",
+      "tags": [
+        "sweet",
+        "berries"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/berry-cake-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "tofu-skillet",
+      "no": 9,
+      "title": "Tofu & Egg Skillet",
+      "story": "Slabs of tofu set in egg, topped with a savory mince and lots of scallions. One pan.",
+      "tags": [
+        "tofu",
+        "egg",
+        "one pan"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/tofu-skillet-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "cavatappi",
+      "no": 10,
+      "title": "Cavatappi with Meat Sauce",
+      "story": "Corkscrew pasta in meat sauce, with parmesan and a basil leaf on top.",
+      "tags": [
+        "pasta",
+        "meat sauce"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/cavatappi-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "dumpling-soup",
+      "no": 11,
+      "title": "Dumpling Egg Soup",
+      "story": "Dumplings and egg ribbons in broth, under a pile of scallions.",
+      "tags": [
+        "soup",
+        "dumplings"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/dumpling-soup-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "spam-toast",
+      "no": 12,
+      "title": "Spam & Egg Toast",
+      "story": "Seared Spam and soft scrambled eggs on seeded toast, with chili crisp.",
+      "tags": [
+        "breakfast",
+        "spam",
+        "egg"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/spam-toast-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "hand-pies",
+      "no": 13,
+      "title": "Golden Hand Pies",
+      "story": "A tray of shiny, golden hand pies, fresh from the oven.",
+      "tags": [
+        "baked",
+        "pastry"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/hand-pies-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "fettuccine",
+      "no": 14,
+      "title": "Fettuccine with Meat Sauce",
+      "story": "Fettuccine in a creamy tomato meat sauce, with a snowfall of parmesan.",
+      "tags": [
+        "pasta",
+        "meat sauce"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/fettuccine-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "clay-pot-chicken",
+      "no": 15,
+      "title": "Clay Pot Chicken",
+      "story": "A whole chicken tucked under scallions in a clay pot, with purple rice and red pepper paste on the side.",
+      "tags": [
+        "chicken",
+        "korean",
+        "clay pot"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/clay-pot-chicken-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "kimchi-pancake",
+      "no": 16,
+      "title": "Kimchi Pancake",
+      "story": "Kimchijeon, the crisp Korean pancake made from well-aged kimchi, with dipping sauce on the side.",
+      "tags": [
+        "korean",
+        "crispy"
+      ],
+      "time": "15 min",
+      "wash": "2",
+      "effort": "Low",
+      "methods": [
+        "Chop 1 cup of well-fermented kimchi. Mix it with 1/2 cup flour, 3 tablespoons kimchi juice, and 1/4 cup cold water.",
+        "Heat 2 tablespoons of oil in a nonstick pan over medium-high heat.",
+        "Pour in the batter and press it thin with a spatula. Cook 3 to 4 minutes, until the edges crisp.",
+        "Flip and cook 2 to 3 minutes more. Add a little oil around the edge if the pan looks dry."
+      ],
+      "results": "Deeply browned outside, with big pieces of kimchi all through it.",
+      "future": [
+        "Spread the batter thinner so the middle crisps too",
+        "Turn the heat down a little for more even color"
+      ],
+      "photos": [
+        {
+          "src": "photos/kimchi-pancake-1.jpg"
+        },
+        {
+          "src": "photos/kimchi-pancake-2.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    },
+    {
+      "id": "coffee",
+      "no": 17,
+      "title": "Layered Coffee",
+      "story": "Coffee on top, something orange at the bottom. The chef will explain.",
+      "tags": [
+        "drink",
+        "coffee"
+      ],
+      "time": "",
+      "wash": "",
+      "effort": "",
+      "methods": [],
+      "results": "",
+      "future": [],
+      "photos": [
+        {
+          "src": "photos/coffee-1.jpg"
+        }
+      ],
+      "draft": true,
+      "createdAt": "2026-12-07T04:15:00.000Z",
+      "updatedAt": "2026-12-07T04:15:00.000Z"
+    }
+  ]
+}
