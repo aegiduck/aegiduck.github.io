@@ -54,8 +54,8 @@
       "id": "ratatouille",
       "no": 2,
       "title": "Spiral Ratatouille",
-      "when": "sunday procrastination",
-      "story": "I had forty midterms to grade, so naturally I spent the afternoon slicing vegetables into perfect circles. It looks like something from a tasting menu, but the oven does almost all of the work. Hands-on time is about fifteen minutes. The grading got done on Monday.",
+      "when": "Veggie-full luxury",
+      "story": "Another Aegi visited, and they were wowed 💣by this veggie-bomb with crazy layers 🇮🇹",
       "tags": [
         "veggies",
         "oven"
@@ -91,18 +91,21 @@
       ],
       "photos": [
         {
-          "src": "photos/ratatouille-1.jpg"
+          "src": "photos/ratatouille-1.jpg",
+          "cap": ""
         },
         {
-          "src": "photos/ratatouille-2.jpg"
+          "src": "photos/ratatouille-2.jpg",
+          "cap": ""
         },
         {
-          "src": "photos/ratatouille-3.jpg"
+          "src": "photos/ratatouille-3.jpg",
+          "cap": ""
         }
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:40:00.000Z"
+      "updatedAt": "2026-12-07T05:31:13.282Z"
     },
     {
       "id": "gnocchi",
