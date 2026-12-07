@@ -671,8 +671,8 @@
       "id": "clay-pot-chicken",
       "no": 15,
       "title": "Clay Pot Chicken",
-      "when": "before finals",
-      "story": "Right before finals I always feel run down, and in a Korean kitchen the answer is a whole chicken simmered until it falls apart. It takes about an hour, but only ten minutes of that is work. The rest is the pot doing its thing while I read.",
+      "when": "Thanksgiving",
+      "story": "Instead of turkey-fest, I the mighty Aegiduck settled for a pot-chicken.",
       "tags": [
         "chicken",
         "korean",
@@ -707,12 +707,13 @@
       ],
       "photos": [
         {
-          "src": "photos/clay-pot-chicken-1.jpg"
+          "src": "photos/clay-pot-chicken-1.jpg",
+          "cap": ""
         }
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:40:00.000Z"
+      "updatedAt": "2026-12-07T05:26:25.758Z"
     },
     {
       "id": "kimchi-pancake",
