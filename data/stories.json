@@ -5,7 +5,7 @@
       "no": 1,
       "title": "Steak & Egg Cup Ramen",
       "when": "problem set night",
-      "story": "It was 11 p.m., a problem set was due at 9 a.m., and dinner was going to be a cup of ramen. Then I remembered the half steak left over from the weekend. Ten minutes later it looked like a $19 bowl from a ramen shop. The problem set still took until 2.",
+      "story": "Izakaya-style steak 🍜ramen. I know you want it 😉",
       "tags": [
         "noodles",
         "steak",
@@ -40,15 +40,17 @@
       ],
       "photos": [
         {
-          "src": "photos/steak-ramen-1.jpg"
+          "src": "photos/steak-ramen-1.jpg",
+          "cap": ""
         },
         {
-          "src": "photos/steak-ramen-2.jpg"
+          "src": "photos/steak-ramen-2.jpg",
+          "cap": ""
         }
       ],
       "draft": true,
       "createdAt": "2026-12-07T04:15:00.000Z",
-      "updatedAt": "2026-12-07T04:40:00.000Z"
+      "updatedAt": "2026-12-07T05:32:08.555Z"
     },
     {
       "id": "ratatouille",
